@@ -1,0 +1,12 @@
+name: Example with safer patterns
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use an untrusted title through an environment variable
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: printf '%s\\n' "$ISSUE_TITLE"
